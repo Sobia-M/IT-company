@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VTS Technologies</title>
+
+<style>
+    :root {
+        --green: #0abf69;
+        --dark: #0f172a;
+        --light: #ffffff;
+        --text-muted: #64748b;
+    }
+
+    body {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        background: var(--light);
+    }
+
+    /* NAVBAR */
+    .navbar {
+        width: 900vw;
+        padding: 18px 60px;
+        position: sticky;
+        top: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: var(--light);
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        z-index: 100;
+    }
+
+    /* LEFT SECTION → Logo + Menu */
+    .left-section {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+    }
+
+    .logo {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--green);
+        padding-right: 100px;
+    }
+
+    .nav-menu {
+        display: flex;
+        gap: 28px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .nav-menu li {
+        position: relative;
+    }
+
+    .nav-menu a {
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text-muted);
+        padding: 6px 2px;
+        transition: 0.25s ease;
+    }
+
+    /* Underline Hover Animation */
+    .nav-menu a::after {
+        content: "";
+        position: absolute;
+        bottom: -6px;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: var(--green);
+        border-radius: 6px;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s ease;
+    }
+
+    .nav-menu a:hover {
+        color: var(--dark);
+        transform: translateY(-2px);
+    }
+
+    .nav-menu a:hover::after {
+        transform: scaleX(1);
+    }
+
+    /* Active Link */
+    .nav-menu .active {
+        color: var(--dark);
+    }
+    .nav-menu .active::after {
+        transform: scaleX(1);
+    }
+
+    /* RIGHT SECTION → Auth Buttons */
+    .auth-buttons {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+  
+
+    .signup {
+        padding: 10px 18px;
+        background: var(--green);
+        color: white;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+    .signup:hover {
+        background: #089e57;
+    }
+    /* HAMBURGER ICON (hidden for desktop) */
+.hamburger {
+    width: 28px;
+    height: 20px;
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.hamburger span {
+    width: 100%;
+    height: 3px;
+    background: var(--green);
+    transition: 0.3s ease;
+    border-radius: 5px;
+}
+
+/* --- MEDIA QUERY FOR MOBILE --- */
+@media(max-width: 900px) {
+
+    /* Fix navbar width */
+    .navbar {
+        width: 100%;
+        padding: 16px 25px;
+    }
+
+    .nav-menu {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: var(--light);
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+        padding: 25px 0;
+        display: none;   /* hidden by default */
+        box-shadow: 0 8px 15px rgba(0,0,0,0.08);
+        animation: fadeDown 0.3s ease;
+    }
+
+    /* show when active */
+    .nav-menu.active {
+        display: flex;
+    }
+
+    @keyframes fadeDown {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* hide auth buttons or move down */
+    .auth-buttons {
+        display: none;
+    }
+
+    /* Show hamburger in mobile */
+    .hamburger {
+        display: flex;
+    }
+
+    /* Hamburger animation */
+    .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(6px, -6px);
+    }
+}
+
+/* HERO SECTION */
+.value-hero {
+    background: #ffffff;
+    padding: 120px 10%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: left;
+}
+
+.vh-container {
+    max-width: 820px;
+    animation: fadeUp 1.3s ease forwards;
+    opacity: 0;
+}
+
+/* TITLE */
+.vh-title {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #0f172a;
+    margin-bottom: 20px;
+}
+.vh-title span {
+    color: #22c55e;
+}
+
+/* SUBTEXT */
+.vh-sub {
+    font-size: 18px;
+    color: #475569;
+    line-height: 1.7;
+    margin-bottom: 35px;
+}
+
+/* BUTTONS */
+.vh-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-primary {
+    background: #22c55e;
+    padding: 12px 28px;
+    color: white;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+.btn-primary:hover {
+    background: #16a34a;
+}
+
+.btn-secondary {
+    padding: 12px 28px;
+    border: 2px solid #22c55e;
+    color: #22c55e;
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+.btn-secondary:hover {
+    background: #22c55e;
+    color: #fff;
+}
+
+/* ANIMATION */
+@keyframes fadeUp {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ------------------ Core Strengths Section ------------------ */
+
+.strengths-section {
+    background: #ffffff;
+    padding: 80px 10%;
+    text-align: center;
+}
+
+.strengths-title {
+    font-size: 42px;
+    font-weight: 700;
+    color: #0f5132;
+    margin-bottom: 10px;
+}
+
+.strengths-subtext {
+    font-size: 18px;
+    color: #444;
+    max-width: 700px;
+    margin: 0 auto 50px auto;
+}
+
+/* Grid layout */
+.strengths-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+/* Cards */
+.strength-card {
+    background: #fff;
+    padding: 40px 25px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    transition: 0.4s ease;
+    transform: translateY(40px);
+    opacity: 0;
+}
+
+.strength-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 30px rgba(0, 128, 0, 0.2);
+}
+
+/* Icon circle */
+.icon-circle {
+    width: 70px;
+    height: 70px;
+    background: #e7f5ec;
+    color: #0f5132;
+    font-size: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px auto;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.strength-card:hover .icon-circle {
+    background: #198754;
+    color: #fff;
+}
+
+/* Titles */
+.strength-card h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+    color: #198754;
+}
+
+.strength-card p {
+    font-size: 16px;
+    color: #555;
+}
+
+/* -------------- Animation -------------- */
+.fade-up {
+    animation: fadeUp 0.8s forwards ease-out;
+}
+
+.delay-1 {
+    animation-delay: 0.2s;
+}
+
+.delay-2 {
+    animation-delay: 0.4s;
+}
+
+.delay-3 {
+    animation-delay: 0.6s;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ------------------ MEDIA QUERIES ------------------ */
+
+@media (max-width: 1200px) {
+    .strengths-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .strengths-title {
+        font-size: 32px;
+    }
+    .strengths-grid {
+        grid-template-columns: 1fr;
+    }
+    .strength-card {
+        padding: 35px 20px;
+    }
+}
+
+/* ----------------- Our Approach Section ----------------- */
+
+.approach-section {
+    padding: 80px 10%;
+    background: #ffffff;
+}
+
+.approach-title {
+    text-align: center;
+    font-size: 42px;
+    font-weight: 700;
+    color: #0f5132;
+    margin-bottom: 10px;
+}
+
+.approach-subtext {
+    text-align: center;
+    font-size: 18px;
+    color: #555;
+    max-width: 700px;
+    margin: 0 auto 60px auto;
+}
+
+/* Steps container */
+.approach-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    position: relative;
+}
+
+/* Cards */
+.approach-card {
+    background: #f8fef9;
+    border-left: 6px solid #0f5132;
+    padding: 25px 30px;
+    border-radius: 14px;
+    width: 100%;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: 0.4s;
+}
+
+/* Number circle */
+.step-number {
+    font-size: 32px;
+    font-weight: 700;
+    color: #198754;
+    margin-bottom: 5px;
+    display: inline-block;
+}
+
+/* Titles */
+.approach-card h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #0f5132;
+}
+
+/* Text */
+.approach-card p {
+    color: #444;
+    font-size: 16px;
+}
+
+/* ------------ Animations ----------- */
+
+@keyframes slideLeft {
+    from { opacity: 0; transform: translateX(-50px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideRight {
+    from { opacity: 0; transform: translateX(50px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.slide-in-left {
+    animation: slideLeft 0.8s forwards ease-out;
+}
+
+.slide-in-right {
+    animation: slideRight 0.8s forwards ease-out;
+}
+
+/* Staggered delays */
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.4s; }
+.delay-3 { animation-delay: 0.6s; }
+.delay-4 { animation-delay: 0.8s; }
+
+/* ---------------- Responsive ---------------- */
+
+@media (max-width: 768px) {
+    .approach-title {
+        font-size: 32px;
+    }
+    .approach-card h3 {
+        font-size: 20px;
+    }
+    .step-number {
+        font-size: 26px;
+    }
+}
+/* ---------- TESTIMONIAL SECTION ---------- */
+
+.testimonials {
+  background: #fff;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.testimonials-title {
+  font-size: 38px;
+  font-weight: 600;
+  margin-bottom: 40px;
+  color: #0a0a0a;
+}
+
+/* Horizontal slider effect */
+.testimonials-wrapper {
+  display: flex;
+  gap: 40px;
+  overflow-x: auto;
+  padding-bottom: 20px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.testimonials-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+/* Testimonial Card */
+.testimonial-card {
+  min-width: 330px;
+  max-width: 350px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 20px;
+  padding: 30px;
+  scroll-snap-align: center;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeUp 0.8s ease forwards;
+}
+
+.testimonial-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.testimonial-card:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Hover effect */
+.testimonial-card:hover {
+  transform: scale(1.04);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+}
+
+/* Text */
+.t-text {
+  font-size: 16px;
+  color: #222;
+  line-height: 1.6;
+  margin-bottom: 25px;
+  font-style: italic;
+}
+
+.t-user {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.t-user img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+}
+
+.t-user h4 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.t-user span {
+  font-size: 14px;
+  color: #666;
+}
+
+/* Animation */
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- MEDIA QUERIES ---------- */
+@media (max-width: 768px) {
+  .testimonials-title {
+    font-size: 28px;
+  }
+
+  .testimonial-card {
+    min-width: 90%;
+  }
+}
+
+/* Section Wrapper */
+.contact-section {
+    padding: 100px 8%;
+    background: linear-gradient(to bottom right, #f7fdf9, #eef8f3);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Flex Layout */
+.contact-wrapper {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+/* LEFT SIDE - Company Info */
+.contact-info-box {
+    flex: 1;
+    padding: 40px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+    animation: slideLeft 1s ease forwards;
+    opacity: 0;
+}
+
+.contact-info-box h2 {
+    font-size: 40px;
+    color: #0a3d2c;
+    font-weight: 700;
+}
+
+.contact-info-box .subtitle {
+    margin: 12px 0 25px;
+    color: #555;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.info-item {
+    margin-bottom: 25px;
+}
+
+.info-item h4 {
+    font-size: 18px;
+    color: #0f5132;
+}
+
+.info-item p {
+    font-size: 15px;
+    color: #444;
+}
+
+/* RIGHT SIDE - Form */
+.contact-form-box {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(10px);
+    padding: 45px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+    animation: slideRight 1s ease forwards;
+    opacity: 0;
+}
+
+.contact-form-box h3 {
+    font-size: 28px;
+    color: #0a3d2c;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+/* Floating Labels */
+.form-group {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 15px 12px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: 2px solid #c9e6d8;
+    outline: none;
+    background: transparent;
+    transition: 0.3s ease;
+}
+
+.form-group textarea {
+    height: 120px;
+    resize: none;
+}
+
+/* Label Behavior */
+.form-group label {
+    position: absolute;
+    top: 14px;
+    left: 15px;
+    pointer-events: none;
+    font-size: 15px;
+    transition: 0.3s ease;
+    color: #777;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #0a8f5c;
+}
+
+.form-group input:focus + label,
+.form-group input:not(:placeholder-shown) + label,
+.form-group textarea:focus + label,
+.form-group textarea:not(:placeholder-shown) + label {
+    top: -10px;
+    left: 10px;
+    font-size: 12px;
+    color: #0a8f5c;
+    background: #f7fdf9;
+    padding: 0 4px;
+}
+
+/* Submit Button */
+.btn-submit {
+    width: 100%;
+    padding: 14px;
+    background: #0a8f5c;
+    border: none;
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-submit:hover {
+    background: #0c6f4a;
+}
+
+/* ANIMATIONS */
+@keyframes slideLeft {
+    0% { transform: translateX(-60px); opacity: 0; }
+    100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideRight {
+    0% { transform: translateX(60px); opacity: 0; }
+    100% { transform: translateX(0); opacity: 1; }
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .contact-wrapper {
+        flex-direction: column;
+    }
+}
+
+/* Popup Overlay */
+.contact-popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.65);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+/* Popup Box */
+.contact-popup {
+    width: 420px;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 16px;
+    position: relative;
+    animation: popupSlide 0.4s ease;
+    box-shadow: 0px 25px 60px rgba(0, 0, 0, 0.25);
+}
+
+@keyframes popupSlide {
+    from { transform: translateY(-20px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+}
+
+/* Close Button */
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 26px;
+    cursor: pointer;
+    color: #333;
+}
+
+/* Form Styling */
+.popup-form input,
+.popup-form textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: 1.5px solid #cfe8db;
+    border-radius: 8px;
+    background: #f7fff8;
+    font-size: 15px;
+    outline: none;
+}
+
+.popup-form textarea {
+    resize: none;
+    height: 110px;
+}
+
+.popup-submit {
+    width: 100%;
+    padding: 14px;
+    background: #0dbb64;
+    border: none;
+    color: #fff;
+    font-size: 17px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.popup-submit:hover {
+    background: #099a53;
+}
+
+/* FOOTER SECTION */
+.footer {
+    background: #111;
+    color: #ddd;
+    padding: 80px 40px 30px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-logo {
+    color: #0db268;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.footer-col h4 {
+    font-size: 18px;
+    color: #fff;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.footer-col p {
+    color: #ccc;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+    color: #ccc;
+}
+
+.footer-col ul li a {
+    color: #ccc;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: #0db268;
+    margin-left: 5px;
+}
+
+.footer-social a {
+    font-size: 20px;
+    margin-right: 15px;
+    color: #ccc;
+    transition: 0.3s;
+}
+
+.footer-social a:hover {
+    color: #0db268;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #222;
+    color: #888;
+    font-size: 14px;
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+
+</style>
+</head>
+<body>
+
+<header class="navbar">
+
+    <!-- LEFT SIDE -->
+    <div class="left-section">
+        <div class="logo">VTS Technologies</div>
+
+        <ul class="nav-menu">
+            <li><a href="index.html">What We Do</a></li>
+            <li><a href="whatwethink.html">What We Think</a></li>
+            <li><a href="whyus.html">Why Us</a></li>
+            <li><a href="careers.html">Career</a></li>
+            <li><a href="#" id="contactBtn">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="auth-buttons">
+       
+        <a href="#" class="signup">Sign Up</a>
+    </div>
+
+    <div class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+</header>
+
+<section class="value-hero">
+    <div class="vh-container">
+        
+        <h1 class="vh-title">
+            We Build <span>Future-Ready</span>  
+            IT Solutions That Accelerate Your Business.
+        </h1>
+
+        <p class="vh-sub">
+            High-performance, scalable and secure technology designed to help
+            you grow faster, operate smarter, and stay ahead of the competition.
+        </p>
+
+        <div class="vh-buttons">
+            <a href="#" class="btn-primary">Get Started</a>
+            <a href="#" class="btn-secondary">Why Choose Us</a>
+        </div>
+
+    </div>
+</section>
+
+<section id="core-strengths" class="strengths-section">
+    <div class="strengths-container">
+        <h2 class="strengths-title">Our Core Strengths</h2>
+        <p class="strengths-subtext">
+            We combine strategy, innovation, and technology to deliver high-impact digital solutions.
+        </p>
+
+        <div class="strengths-grid">
+
+            <div class="strength-card fade-up">
+                <div class="icon-circle">🚀</div>
+                <h3>Innovative Solutions</h3>
+                <p>We craft future-ready systems powered by AI, automation, and modern engineering.</p>
+            </div>
+
+            <div class="strength-card fade-up delay-1">
+                <div class="icon-circle">🛡️</div>
+                <h3>Security First</h3>
+                <p>Enterprise-grade security protocols to safeguard your data and infrastructure.</p>
+            </div>
+
+            <div class="strength-card fade-up delay-2">
+                <div class="icon-circle">⚙️</div>
+                <h3>Technical Expertise</h3>
+                <p>Specialized expertise across cloud, DevOps, full-stack development, and IT consulting.</p>
+            </div>
+
+            <div class="strength-card fade-up delay-3">
+                <div class="icon-circle">🤝</div>
+                <h3>Reliable Partnership</h3>
+                <p>We collaborate closely with clients to deliver consistent value and measurable outcomes.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section id="our-approach" class="approach-section">
+    <h2 class="approach-title">Our Approach</h2>
+    <p class="approach-subtext">A structured, strategic and innovation-driven workflow that ensures impactful digital transformation.</p>
+
+    <div class="approach-steps">
+
+        <div class="approach-card slide-in-left">
+            <span class="step-number">01</span>
+            <h3>Understanding Your Vision</h3>
+            <p>We dive deep into your business goals, audience, and expectations to define the right direction.</p>
+        </div>
+
+        <div class="approach-card slide-in-right delay-1">
+            <span class="step-number">02</span>
+            <h3>Strategic Planning</h3>
+            <p>We craft a clear roadmap combining technology, design, and business strategy for maximum ROI.</p>
+        </div>
+
+        <div class="approach-card slide-in-left delay-2">
+            <span class="step-number">03</span>
+            <h3>Design & Engineering</h3>
+            <p>From UI/UX to full-stack development, we build solutions that are fast, scalable, and user-centric.</p>
+        </div>
+
+        <div class="approach-card slide-in-right delay-3">
+            <span class="step-number">04</span>
+            <h3>Quality Assurance</h3>
+            <p>Rigorous testing ensures performance, security, and a flawless digital experience.</p>
+        </div>
+
+        <div class="approach-card slide-in-left delay-4">
+            <span class="step-number">05</span>
+            <h3>Launch & Support</h3>
+            <p>We deploy, monitor, and continuously optimize your digital product for long-term success.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="testimonials">
+  <h2 class="testimonials-title">What Our Clients Say</h2>
+
+  <div class="testimonials-wrapper">
+    
+    <div class="testimonial-card">
+      <p class="t-text">“VTS Technologies transformed our digital workflow. The team is extremely professional and innovative.”</p>
+      <div class="t-user">
+        <img src="images/client-1.jpg" alt="user" />
+        <div>
+          <h4>Rahul Verma</h4>
+          <span>CEO, BrightCore</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <p class="t-text">“Their UI/UX standards are world-class. We saw a 40% improvement in user engagement.”</p>
+      <div class="t-user">
+        <img src="images/client-2.webp" alt="user" />
+        <div>
+          <h4>Sarah Johnson</h4>
+          <span>Product Head, ZentroTech</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <p class="t-text">“Highly reliable development team. Delivered exactly what we envisioned — ahead of schedule.”</p>
+      <div class="t-user">
+        <img src="images/client-3.webp" alt="user" />
+        <div>
+          <h4>Michael Chen</h4>
+          <span>CTO, InnovX</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+    <div class="contact-wrapper">
+
+        <!-- LEFT SIDE -->
+        <div class="contact-info-box">
+            <h2>Let’s Build Something Great</h2>
+            <p class="subtitle">
+                Have an idea? Need a skilled team?  
+                We help businesses grow using modern technology.
+            </p>
+
+            <div class="info-item">
+                <h4>📍 Address</h4>
+                <p>123 Tech Valley, Chennai, India</p>
+            </div>
+
+            <div class="info-item">
+                <h4>📧 Email</h4>
+                <p>support@vts-technologies.com</p>
+            </div>
+
+            <div class="info-item">
+                <h4>📞 Phone</h4>
+                <p>+91 98765 43210</p>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="contact-form-box">
+            <h3>Send us a Message</h3>
+
+            <form>
+                <div class="form-group">
+                    <input type="text" required>
+                    <label>Your Name</label>
+                </div>
+
+                <div class="form-group">
+                    <input type="email" required>
+                    <label>Your Email</label>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" required>
+                    <label>Subject</label>
+                </div>
+
+                <div class="form-group">
+                    <textarea required></textarea>
+                    <label>Your Message</label>
+                </div>
+
+                <button type="submit" class="btn-submit">Send Message</button>
+            </form>
+        </div>
+
+    </div>
+</section>
+
+<!-- Contact Form Popup -->
+<div class="contact-popup-overlay" id="contactPopup">
+    <div class="contact-popup">
+        <span class="close-btn" id="closePopup">&times;</span>
+
+        <h2>Get in Touch</h2>
+        <p>We’d love to hear from you. Our team will respond within 24 hours.</p>
+
+        <form class="popup-form">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <input type="text" placeholder="Subject" required>
+            <textarea placeholder="Your Message" required></textarea>
+            <button type="submit" class="popup-submit">Send Message</button>
+        </form>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="footer-container">
+
+        <!-- Company Info -->
+        <div class="footer-col">
+            <h3 class="footer-logo">VTS Technologies</h3>
+            <p>
+                We deliver innovative, scalable IT solutions to help businesses grow,
+                transform and achieve digital excellence.
+            </p>
+
+            <div class="footer-social">
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="index.html">What We Do</a></li>
+                <li><a href="whatwethink.html">What We Think</a></li>
+                <li><a href="whyus.html">Why Us</a></li>
+                <li><a href="careers.html">Career</a></li>
+                <li><a href="#" id="contactBtn">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Our Services -->
+        <!-- <div class="footer-col">
+            <h4>Services</h4>
+            <ul>
+                <li><a href="#">Software Development</a></li>
+                <li><a href="#">Web Development</a></li>
+                <li><a href="#">Mobile App Development</a></li>
+                <li><a href="#">Cloud Solutions</a></li>
+                <li><a href="#">AI & Automation</a></li>
+                <li><a href="#">UI/UX Design</a></li>
+            </ul>
+        </div> -->
+
+        <!-- Contact Details -->
+        <div class="footer-col">
+            <h4>Contact</h4>
+            <ul>
+                <li>Email: info@vtstechnologies.com</li>
+                <li>Phone: +91 98765 43210</li>
+                <li>Location: Chennai, India</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- Copyright -->
+    <div class="footer-bottom">
+        <p>© 2025 VTS Technologies. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<!-- Font Awesome Icons -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+<script>
+  const hamburger = document.getElementById("hamburger");
+  const navMenu = document.querySelector(".nav-menu");
+
+  hamburger.addEventListener("click", () => {
+      navMenu.classList.toggle("active");
+      hamburger.classList.toggle("active");
+  });
+</script>
+<script>
+const contactBtn = document.getElementById("contactBtn");
+const contactPopup = document.getElementById("contactPopup");
+const closePopup = document.getElementById("closePopup");
+
+/* Open Popup */
+contactBtn.addEventListener("click", () => {
+    contactPopup.style.display = "flex";
+});
+
+/* Close Popup */
+closePopup.addEventListener("click", () => {
+    contactPopup.style.display = "none";
+});
+
+/* Close When Clicking Outside Popup */
+window.addEventListener("click", (e) => {
+    if (e.target === contactPopup) {
+        contactPopup.style.display = "none";
+    }
+});
+</script>
+
+
+</body>
+</html>
